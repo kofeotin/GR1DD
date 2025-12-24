@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="experimental-masonry">
+    {% for post in posts %}
+        <a href="{{ url_for('idea_detail', post_id=post.id) }}" class="grid-item">
+            {% if post.media_type == 'image' %}
+                <img src="{{ url_for('static', filename='uploads/' + post.filename) }}" alt="{{ post.title }}">
+            {% elif post.media_type == 'video' %}
+                <video muted loop autoplay playsinline style="pointer-events: none;">
+                    <source src="{{ url_for('static', filename='uploads/' + post.filename) }}" type="video/mp4">
+                </video>
+            {% endif %}
+        </a>
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1; color: var(--accent-color); font-size: 1.5rem; margin-top: 100px; text-transform: uppercase; letter-spacing: 2px;">System Empty.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="profile-avatar">
+        {{ user.username[0].upper() }}
+    </div>
+    <div class="profile-name">{{ user.username }}</div>
+    <div style="margin-top: 10px; color: #888; text-transform: uppercase; font-size: 12px; letter-spacing: 1px;">
+        {{ posts|length }} Ideas
+    </div>
+</div>
+
+<div class="experimental-masonry">
+    {% for post in posts %}
+        <a href="{{ url_for('idea_detail', post_id=post.id) }}" class="grid-item">
+            {% if post.media_type == 'image' %}
+                <img src="{{ url_for('static', filename='uploads/' + post.filename) }}" alt="{{ post.title }}">
+            {% elif post.media_type == 'video' %}
+                <video muted loop autoplay playsinline style="pointer-events: none;">
+                    <source src="{{ url_for('static', filename='uploads/' + post.filename) }}" type="video/mp4">
+                </video>
+            {% endif %}
+        </a>
+    {% else %}
+        <p style="text-align: center; grid-column: 1/-1; color: #666; font-size: 1.2rem;">Data not found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

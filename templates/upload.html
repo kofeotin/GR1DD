@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="text-align: center; color: var(--text-color); margin-bottom: 30px;">Initialize Idea</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Source Material</label>
+            <!-- Minimal file input since fancy wrapper CSS was removed/changed -->
+            <input type="file" name="file" id="file" accept="image/*,video/*" required style="border: 1px solid #333; padding: 20px; width: 100%;">
+        </div>
+        <div class="form-group">
+            <label for="title">Identifier</label>
+            <input type="text" name="title" id="title" placeholder="Object Name" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Metadata</label>
+            <textarea name="description" id="description" rows="4" placeholder="Object properties..."></textarea>
+        </div>
+        <button type="submit">Execute Upload</button>
+    </form>
+</div>
+{% endblock %}

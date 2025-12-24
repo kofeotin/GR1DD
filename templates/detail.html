@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-media">
+        {% if post.media_type == 'image' %}
+            <img src="{{ url_for('static', filename='uploads/' + post.filename) }}" alt="{{ post.title }}">
+        {% elif post.media_type == 'video' %}
+            <video controls style="width: 100%;">
+                <source src="{{ url_for('static', filename='uploads/' + post.filename) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        {% endif %}
+    </div>
+    <div class="detail-info">
+        <h1>{{ post.title }}</h1>
+        <div class="detail-meta">
+            By <a href="{{ url_for('profile', username=post.author.username) }}" style="text-decoration: underline;">{{ post.author.username }}</a>
+            <span style="margin: 0 10px;">•</span>
+            {{ post.timestamp.strftime('%B %d, %Y') }}
+        </div>
+        <div class="detail-desc">
+            {{ post.description }}
+        </div>
+    </div>
+</div>
+{% endblock %}
